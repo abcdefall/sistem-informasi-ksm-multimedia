@@ -327,6 +327,7 @@ test('an administrator sees the role dashboard link and capstone monitoring dash
     $dashboardResponse = $this->get(route('dashboard.pengurus'))
         ->assertOk()
         ->assertSee('Dashboard Monitoring &amp; Kurasi Capstone', false)
+        ->assertDontSee('Periode Akademik')
         ->assertSee('PORTAL PENGURUS')
         ->assertSee('Approval Publikasi')
         ->assertSee('Log Audit Trail')
@@ -398,9 +399,19 @@ test('administrator can publish directly from approval or request a revision wit
 
     $administrator->refresh();
     $this->actingAs($administrator)
+        ->get(route('dashboard.pengurus.approvals'))
+        ->assertOk()
+        ->assertDontSee('← Dashboard Monitoring')
+        ->assertSee('Dashboard &amp; Monitoring', false);
+
+    $this->actingAs($administrator)
         ->get(route('dashboard.pengurus.approval.show', $projectId))
         ->assertOk()
         ->assertSee('Persetujuan Publikasi')
+        ->assertDontSee('Otorisasi Resmi Pengurus')
+        ->assertDontSee('Periode Akademik')
+        ->assertDontSee('↗')
+        ->assertSee('Dashboard &amp; Monitoring', false)
         ->assertDontSee('Checklist Standar Etalase')
         ->assertSee('Catatan Rekomendasi Mentor')
         ->assertSee('Project layak direkomendasikan ke showcase.')

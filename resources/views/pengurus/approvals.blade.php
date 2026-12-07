@@ -16,8 +16,7 @@
         <main class="participant-content mentor-content pengurus-content">
             <header class="mb-5 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
                 <div>
-                    <a href="{{ route('dashboard.pengurus') }}" class="text-xs font-semibold text-ksm hover:underline">← Dashboard Monitoring</a>
-                    <h1 class="mt-2 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">Approval Publikasi</h1>
+                    <h1 class="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">Approval Publikasi</h1>
                     <p class="mt-1 max-w-2xl text-sm text-slate-500">Tinjau project yang telah direkomendasikan mentor sebelum disetujui dan diterbitkan ke showcase.</p>
                 </div>
                 <span class="rounded-full border border-amber-200 bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-800">{{ $pendingApprovalCount }} menunggu persetujuan</span>

@@ -20,14 +20,18 @@
                     <p class="mt-1 max-w-3xl text-sm text-slate-500">Pemantauan real-time siklus karya akhir mahasiswa, validasi rubrik mentor, dan antrean rilis publik.</p>
                 </div>
                 <div class="flex shrink-0 gap-2">
-                    <button type="button" class="pengurus-secondary-action" disabled title="Ekspor rekap akan tersedia pada tahap berikutnya">
+                    <a href="{{ route('dashboard.pengurus.export') }}" class="pengurus-secondary-action" title="Unduh ringkasan project dalam format PDF">
                         <svg class="h-4 w-4" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v12m0 0l-4-4m4 4l4-4M5 17v3h14v-3"/></svg>
-                        Ekspor Rekap
-                    </button>
-                    <button type="button" class="pengurus-primary-action" disabled title="Sinkronisasi status akan tersedia pada tahap berikutnya">
-                        <svg class="h-4 w-4" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7v5h-5M4 17v-5h5m10-1a7 7 0 00-12-4L4 8m16 8l-3 1a7 7 0 01-12-4"/></svg>
-                        Sinkronkan Status
-                    </button>
+                        Ekspor Rekap PDF
+                    </a>
+                    <form method="POST" action="{{ route('dashboard.pengurus.sync-status') }}">
+                        @csrf
+                        <input type="hidden" name="field" value="{{ $filters['field'] ?? '' }}">
+                        <button type="submit" class="pengurus-primary-action" title="Muat ulang data terbaru tanpa mengubah status project">
+                            <svg class="h-4 w-4" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7v5h-5M4 17v-5h5m10-1a7 7 0 00-12-4L4 8m16 8l-3 1a7 7 0 01-12-4"/></svg>
+                            Sinkronkan Status
+                        </button>
+                    </form>
                 </div>
             </header>
 
@@ -48,7 +52,6 @@
                         <p class="text-[0.65rem] text-slate-500">Siap ditinjau pengurus</p>
                     </div>
                     <span class="mentor-stat-icon bg-red-100 text-ksm" aria-hidden="true">▣</span>
-                    <span class="pengurus-stat-progress pengurus-progress-red"></span>
                 </article>
                 <article class="mentor-stat-card pengurus-stat-card">
                     <div>
@@ -57,7 +60,6 @@
                         <p class="text-[0.65rem] text-slate-500">Proses asistensi &amp; evaluasi rubrik</p>
                     </div>
                     <span class="mentor-stat-icon bg-indigo-100 text-indigo-700" aria-hidden="true">▧</span>
-                    <span class="pengurus-stat-progress pengurus-progress-slate"></span>
                 </article>
                 <article class="mentor-stat-card pengurus-stat-card">
                     <div>
@@ -66,7 +68,6 @@
                         <p class="text-[0.65rem] text-slate-500">Arsip terbuka KSM Multimedia</p>
                     </div>
                     <span class="mentor-stat-icon bg-indigo-100 text-indigo-700" aria-hidden="true">▤</span>
-                    <span class="pengurus-stat-progress pengurus-progress-blue"></span>
                 </article>
                 <article class="mentor-stat-card pengurus-stat-card">
                     <div>
@@ -80,7 +81,6 @@
                         @endif
                     </div>
                     <span class="mentor-stat-icon bg-emerald-100 text-emerald-700" aria-hidden="true">◎</span>
-                    <span class="pengurus-stat-progress pengurus-progress-green"></span>
                 </article>
             </section>
 
@@ -180,7 +180,6 @@
                         <h2 class="text-base font-bold text-slate-900">Riwayat &amp; Log Aktivitas Terkini</h2>
                         <p class="mt-1 text-xs text-slate-500">Aktivitas audit dan evaluasi project terbaru yang tersimpan di sistem.</p>
                     </div>
-                    <svg class="mt-1 h-5 w-5 shrink-0 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 4H5a2 2 0 00-2 2v13a2 2 0 002 2h14a2 2 0 002-2v-3M8 4a2 2 0 012-2h4a2 2 0 012 2v2H8V4zm8 6h5m-2.5-2.5V13M7 13h6m-6 4h10"/></svg>
                 </div>
                 <div class="space-y-2.5">
                     @forelse ($activities as $activity)
