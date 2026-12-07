@@ -2,9 +2,8 @@
     <section class="mentoring-hero">
         <div class="mentoring-container mentoring-hero-grid">
             <div class="mentoring-intro">
-                <span class="mentoring-eyebrow"><span aria-hidden="true"></span>{{ $mentoringContext['eyebrow'] }}</span>
-                <h1>{{ $mentoringContext['heading'] }}</h1>
-                <p>{{ $mentoringContext['description'] }}</p>
+                <h1>{{ $ksmProfile['heroTitlePrefix'] }}<span class="mentoring-brand-accent">{{ $ksmProfile['heroTitleAccent'] }}</span></h1>
+                <p>{{ $ksmProfile['about'] }}</p>
                 <a href="#program" class="mentoring-primary-link">Jelajahi program <span aria-hidden="true">&rarr;</span></a>
             </div>
             <div class="mentoring-highlights" aria-label="Keunggulan program mentoring">
@@ -98,21 +97,6 @@
                     @endforeach
                 </div>
             @endif
-        </div>
-    </section>
-
-    <section class="mentoring-cta-section">
-        <div class="mentoring-container">
-            <div class="mentoring-cta">
-                <div>
-                    <span class="mentoring-section-label">Langkah berikutnya</span>
-                    <h2>Siap mengembangkan potensi multimedia Anda?</h2>
-                    <p>Mulai perjalanan belajar dan bangun portofolio capstone bersama komunitas KSM Multimedia.</p>
-                </div>
-                <a href="{{ $mentoringContext['action_url'] }}" class="mentoring-cta-button">
-                    {{ $mentoringContext['action_label'] }} <span aria-hidden="true">&rarr;</span>
-                </a>
-            </div>
         </div>
     </section>
 </main>

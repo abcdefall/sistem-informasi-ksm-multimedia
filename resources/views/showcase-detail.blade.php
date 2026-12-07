@@ -93,11 +93,9 @@
 
                         @if ($projectUrl)
                             <a class="showcase-detail-primary-link" href="{{ $projectUrl }}" target="_blank" rel="noopener noreferrer">
-                                Buka Demo / Repository <span aria-hidden="true">&nearr;</span>
+                                Buka Demo / Repository
                             </a>
                         @endif
-
-                        <p class="showcase-detail-notice">Project ini telah melalui proses kurasi dan penilaian komite sidang KSM Multimedia.</p>
                     </div>
                 </aside>
             </div>

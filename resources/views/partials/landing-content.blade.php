@@ -1,10 +1,5 @@
 <!-- Hero Section -->
-<header class="pt-20 pb-16 text-center container mx-auto px-8 lg:px-12 max-w-5xl">
-    <div class="badge-subtle mb-6">
-        <span class="badge-indicator"></span>
-        ARSIP AKADEMIK & SHOWCASE MULTIMEDIA
-    </div>
-
+<header class="min-h-[calc(100vh-4rem)] flex flex-col justify-center items-center py-12 text-center container mx-auto px-8 lg:px-12 max-w-5xl">
     <h1 class="text-4xl md:text-5xl font-extrabold leading-tight mb-6">
         @if($dashboardRole)
             Selamat datang, <span class="text-ksm">{{ auth()->user()->name }}</span>
@@ -17,28 +12,9 @@
         Pameran karya digital terbaik mahasiswa multimedia yang memadukan keunggulan estetika interaktif, ketajaman riset, dan standar rekayasa modern.
     </p>
 
-    <div class="flex items-center justify-center gap-4 mb-16">
+    <div class="flex items-center justify-center gap-4">
         <a href="{{ route('showcase') }}" class="btn btn-primary">Jelajahi Showcase &rarr;</a>
         <a href="{{ route('mentoring') }}" class="btn btn-outline">Mentoring</a>
-    </div>
-
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 border-t border-gray-100 pt-10">
-        <div>
-            <h3 class="text-3xl font-bold text-gray-900">120+</h3>
-            <p class="text-xs text-gray-500 font-medium uppercase tracking-wider mt-1">Karya Terpublikasi</p>
-        </div>
-        <div>
-            <h3 class="text-3xl font-bold text-gray-900">4</h3>
-            <p class="text-xs text-gray-500 font-medium uppercase tracking-wider mt-1">Bidang Utama</p>
-        </div>
-        <div>
-            <h3 class="text-3xl font-bold text-gray-900">18</h3>
-            <p class="text-xs text-gray-500 font-medium uppercase tracking-wider mt-1">Mentor Industri</p>
-        </div>
-        <div>
-            <h3 class="text-3xl font-bold text-gray-900">100%</h3>
-            <p class="text-xs text-gray-500 font-medium uppercase tracking-wider mt-1">Riset Berbasis Timbal-Balik</p>
-        </div>
     </div>
 </header>
 
@@ -148,25 +124,6 @@
                     <p class="text-gray-500">Belum ada karya Capstone Project yang dipublikasikan.</p>
                 </div>
             @endforelse
-        </div>
-    </div>
-</section>
-
-<section class="pb-20 pt-10">
-    <div class="mx-auto px-8 lg:px-12 max-w-6xl">
-        <div class="cta-box flex flex-col md:flex-row items-center justify-between gap-8">
-            <div class="max-w-xl text-center md:text-left">
-                <span class="section-label">Peluang Kolaborasi</span>
-                <h2 class="section-title mt-2 mb-4 text-2xl md:text-3xl">Siap Menampilkan Karya Capstone Anda?</h2>
-                <p class="text-gray-500">
-                    Mahasiswa aktif KSM Multimedia dapat mendaftarkan karya capstone semester untuk ditinjau oleh dewan kurator departemen dan dipublikasikan di galeri resmi.
-                </p>
-            </div>
-            <div>
-                <a href="{{ $dashboardRole ? route('landing') : route('login') }}" class="btn btn-primary whitespace-nowrap">
-                    Submit Karya Capstone
-                </a>
-            </div>
         </div>
     </div>
 </section>
