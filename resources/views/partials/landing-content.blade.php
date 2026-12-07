@@ -115,7 +115,7 @@
                             {{ collect($snapshot['team'] ?? [])->pluck('name')->filter()->join(', ') ?: ($project->creator->name ?? 'Tim Kreator') }}
                         </p>
                         <a href="{{ route('showcase.show', $project->project_id) }}" class="block w-full text-center border border-gray-200 text-gray-700 hover:border-ksm hover:text-ksm py-2 rounded-md text-sm font-medium transition">
-                            Buka Detail &nearr;
+                            Buka Detail
                         </a>
                     </div>
                 </div>
