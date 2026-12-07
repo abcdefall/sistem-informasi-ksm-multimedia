@@ -47,7 +47,6 @@ class HomeController extends Controller
                 'action_url' => route('dashboard.mentor'),
             ],
             'Pengurus KSM' => [
-                'eyebrow' => 'Program KSM Multimedia',
                 'heading' => 'Kurikulum mentoring yang terarah',
                 'description' => 'Jelajahi jalur kurikulum dan informasi program mentoring KSM Multimedia untuk setiap bidang spesialisasi.',
                 'action_label' => 'Buka Dashboard Pengurus',
@@ -55,16 +54,22 @@ class HomeController extends Controller
             ],
         ];
         $context = $pages[$role] ?? [
-            'eyebrow' => 'Program KSM Multimedia',
             'heading' => 'Temukan jalur mentoring Anda',
             'description' => 'Kurikulum terstruktur untuk membantu mahasiswa mengembangkan keterampilan multimedia dan menghasilkan karya capstone yang siap dipresentasikan.',
             'action_label' => 'Masuk untuk Bergabung',
             'action_url' => route('login'),
         ];
 
+        $ksmProfile = [
+            'heroTitlePrefix' => 'Tentang  ',
+            'heroTitleAccent' => 'KSM Multimedia',
+            'about' => 'Multimedia merupakan salah satu KSM yang berfokus pada pengembangan kemampuan kreatif dan teknis melalui kegiatan pembelajaran yang terstruktur. Salah satu program utamanya adalah mentoring class yang dilaksanakan secara rutin, mencakup bidang Web Development, UI/UX Design, Game Development, dan Graphic Design. Melalui kegiatan tersebut, Multimedia tidak hanya menjadi wadah untuk belajar, tetapi juga ruang bagi anggota untuk mengembangkan ide, berkolaborasi, serta menghasilkan karya yang memiliki nilai dan dampak. Multimedia hadir sebagai penghubung antara kreativitas, teknologi, dan kontribusi nyata.',
+        ];
+
         return response()
             ->view('mentoring', [
                 'mentoringFields' => MentoringField::orderBy('field_name')->get(),
+                'ksmProfile' => $ksmProfile,
                 'dashboardRole' => $role,
                 'mentoringContext' => $context,
             ])

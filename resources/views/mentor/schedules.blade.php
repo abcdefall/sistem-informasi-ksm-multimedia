@@ -155,7 +155,6 @@
     <footer class="mt-auto border-t border-gray-700 py-8 bg-gray-900">
         <div class="mx-auto px-8 lg:px-12 text-sm text-gray-400">
             <span class="font-bold text-white">KSM Multimedia</span>
-            <span class="ml-2">&copy; {{ date('Y') }} KSM Multimedia. Hak Cipta Dilindungi Undang-Undang.</span>
         </div>
     </footer>
 </body>

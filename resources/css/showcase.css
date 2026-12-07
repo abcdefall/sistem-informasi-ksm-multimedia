@@ -632,17 +632,6 @@
     background: var(--color-ksm-hover);
 }
 
-.showcase-detail-notice {
-    margin-top: 0.75rem;
-    padding: 0.6rem;
-    border-radius: 0.45rem;
-    background: #eef2ff;
-    color: #667085;
-    font-size: 0.625rem;
-    line-height: 1.5;
-    text-align: center;
-}
-
 .showcase-empty {
     padding: 4rem 1.5rem;
     border: 1px dashed #d8dce7;
