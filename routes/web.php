@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\Pengurus\AnalyticsController;
+use App\Http\Controllers\Pengurus\DashboardActionsController;
 use App\Http\Controllers\ProjectArchiveController;
 use App\Http\Controllers\ProjectMediaController;
 use App\Http\Controllers\ProjectVersionHistoryController;
@@ -60,6 +62,15 @@ Route::middleware(['auth', 'active.user'])->group(function () {
     Route::put('/dashboard/mentor/schedules/{scheduleId}', [HomeController::class, 'updateMentorSchedule'])->name('dashboard.mentor.schedules.update');
     Route::patch('/dashboard/mentor/schedules/{scheduleId}/cancel', [HomeController::class, 'cancelMentorSchedule'])->name('dashboard.mentor.schedules.cancel');
     Route::get('/dashboard/pengurus', [HomeController::class, 'dashboardPengurus'])->name('dashboard.pengurus');
+    Route::get('/dashboard/pengurus/export-recap', [DashboardActionsController::class, 'exportRecap'])
+        ->middleware('role:Pengurus KSM')
+        ->name('dashboard.pengurus.export');
+    Route::post('/dashboard/pengurus/synchronize-statuses', [DashboardActionsController::class, 'synchronizeStatuses'])
+        ->middleware('role:Pengurus KSM')
+        ->name('dashboard.pengurus.sync-status');
+    Route::get('/dashboard/pengurus/analytics', AnalyticsController::class)
+        ->middleware('role:Pengurus KSM')
+        ->name('pengurus.analytics');
     Route::get('/dashboard/pengurus/archives', [ProjectArchiveController::class, 'index'])->name('dashboard.pengurus.archives');
     Route::get('/dashboard/pengurus/archives/{projectId}', [ProjectArchiveController::class, 'show'])->name('dashboard.pengurus.archives.show');
     Route::post('/dashboard/pengurus/projects/{projectId}/archive', [ProjectArchiveController::class, 'archive'])->name('dashboard.pengurus.projects.archive');

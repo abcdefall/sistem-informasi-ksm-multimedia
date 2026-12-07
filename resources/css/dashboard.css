@@ -208,6 +208,12 @@ body {
     justify-content: center;
 }
 
+.analytics-period-submit {
+    width: 2.5rem;
+    min-height: 2.5rem;
+    flex-shrink: 0;
+}
+
 .mentor-filter-button:hover {
     border-color: var(--color-ksm);
     color: var(--color-ksm);
@@ -522,31 +528,6 @@ body {
     align-items: flex-start;
     overflow: hidden;
     padding-bottom: 1.25rem;
-}
-
-.pengurus-stat-progress {
-    position: absolute;
-    right: 0.8rem;
-    bottom: 0.55rem;
-    left: 0.8rem;
-    height: 3px;
-    border-radius: 9999px;
-}
-
-.pengurus-progress-red {
-    background: linear-gradient(to right, var(--color-ksm) 35%, #f5e7eb 35%);
-}
-
-.pengurus-progress-slate {
-    background: linear-gradient(to right, #667085 55%, #edf0f7 55%);
-}
-
-.pengurus-progress-blue {
-    background-color: #e6edff;
-}
-
-.pengurus-progress-green {
-    background: linear-gradient(to right, #059669 78%, #d1fae5 78%);
 }
 
 .pengurus-filter-form {

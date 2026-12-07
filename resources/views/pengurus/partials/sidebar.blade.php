@@ -5,6 +5,10 @@
                 <svg class="h-5 w-5" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="7" rx="1" stroke-width="2"/><rect x="14" y="3" width="7" height="7" rx="1" stroke-width="2"/><rect x="3" y="14" width="7" height="7" rx="1" stroke-width="2"/><rect x="14" y="14" width="7" height="7" rx="1" stroke-width="2"/></svg>
                 <span>Dashboard &amp; Monitoring</span>
             </a>
+            <a href="{{ route('pengurus.analytics') }}" class="sidebar-link {{ $activeMenu === 'analytics' ? 'active' : '' }}" @if ($activeMenu === 'analytics') aria-current="page" @endif>
+                <svg class="h-5 w-5" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 19V5m0 14h16M8 15v-4m4 4V7m4 8v-6"/></svg>
+                <span>Analitik</span>
+            </a>
             <a href="{{ route('dashboard.pengurus.approvals') }}" class="sidebar-link {{ $activeMenu === 'approvals' ? 'active' : '' }}" @if ($activeMenu === 'approvals') aria-current="page" @endif>
                 <svg class="h-5 w-5" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 11l2 2 4-4m5-5v6a8 8 0 11-4-6.9"/></svg>
                 <span>Approval Publikasi</span>
@@ -44,15 +48,6 @@
                     Immutable Integrity
                 </p>
                 <p class="mt-2 text-[0.65rem] leading-relaxed text-slate-500">Semua perubahan tercatat dan hanya dapat ditambah sebagai log audit.</p>
-            </section>
-        @else
-            <section class="pengurus-system-card mt-auto" aria-label="Informasi dashboard">
-                <p class="text-xs font-bold text-slate-700">Periode Akademik</p>
-                <p class="mt-1 text-xs text-slate-500">{{ ($activePeriod ?? null) ?: 'Periode aktif KSM' }}</p>
-                <div class="mt-3 flex items-center justify-between border-t border-slate-200 pt-3 text-[0.65rem]">
-                    <span class="text-slate-500">Persetujuan tertunda</span>
-                    <strong class="text-ksm">{{ $pendingApprovalCount }} project</strong>
-                </div>
             </section>
         @endif
     </div>

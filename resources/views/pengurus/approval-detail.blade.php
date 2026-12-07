@@ -77,10 +77,10 @@
                         <p class="mt-3 whitespace-pre-line text-xs leading-relaxed text-slate-600">{{ $approvalSnapshot['description'] ?: 'Belum ada deskripsi project.' }}</p>
                         <div class="mt-3 flex flex-wrap gap-2">
                             @if ($projectUrl)
-                                <a href="{{ $projectUrl }}" target="_blank" rel="noopener noreferrer" class="mentor-review-link">Buka Demo / Repository ↗</a>
+                                <a href="{{ $projectUrl }}" target="_blank" rel="noopener noreferrer" class="mentor-review-link">Buka Demo / Repository</a>
                             @endif
                             @foreach ($files as $file)
-                                <a href="{{ route('media.show', ['path' => $file->file_path]) }}" target="_blank" rel="noopener noreferrer" class="mentor-review-link">{{ $file->file_name_snapshot }} ↗</a>
+                                <a href="{{ route('media.show', ['path' => $file->file_path]) }}" target="_blank" rel="noopener noreferrer" class="mentor-review-link">{{ $file->file_name_snapshot }}</a>
                             @endforeach
                         </div>
                         @if ($tools->isNotEmpty())
@@ -141,7 +141,6 @@
             </div>
 
             <section class="mentor-review-card mt-5 border-slate-200 shadow-sm">
-                <p class="text-[0.62rem] font-bold uppercase tracking-[0.12em] text-ksm">Otorisasi Resmi Pengurus</p>
                 <div class="mt-1 flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
                     <div>
                         <h2 class="text-lg font-bold text-slate-900">Keputusan Approval Publikasi</h2>
