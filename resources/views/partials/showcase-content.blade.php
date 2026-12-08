@@ -3,13 +3,15 @@
         <div class="showcase-container">
             <header class="showcase-heading">
                 <div>
-                    <span class="showcase-eyebrow">
-                        <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5v-13Z"></path>
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 8h8M8 12h8m-8 4h5"></path>
-                        </svg>
-                        {{ $showcaseContext['eyebrow'] }}
-                    </span>
+                    @if (($showcaseContext['eyebrow'] ?? null) !== 'Publikasi KSM Multimedia')
+                        <span class="showcase-eyebrow">
+                            <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5v-13Z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 8h8M8 12h8m-8 4h5"></path>
+                            </svg>
+                            {{ $showcaseContext['eyebrow'] }}
+                        </span>
+                    @endif
                     <h1>{{ $showcaseContext['heading'] }}</h1>
                     <p>{{ $showcaseContext['description'] }}</p>
                 </div>

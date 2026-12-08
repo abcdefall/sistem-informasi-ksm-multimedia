@@ -87,7 +87,7 @@
             <section id="approval-queue" class="mb-5 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
                 <div class="flex flex-col justify-between gap-3 border-b border-slate-100 p-4 lg:flex-row lg:items-center">
                     <div>
-                        <h2 class="flex items-center gap-2 text-base font-bold text-slate-900"><span class="h-2 w-2 rounded-full bg-ksm" aria-hidden="true"></span> Antrean Perlu Tindakan Segera</h2>
+                        <h2 class="text-base font-bold text-slate-900">Antrean Perlu Tindakan Segera</h2>
                         <p class="mt-1 text-xs text-slate-500">Karya yang telah diverifikasi mentor dan membutuhkan izin rilis ke galeri umum.</p>
                     </div>
                     <form method="GET" action="{{ route('dashboard.pengurus') }}" class="pengurus-filter-form">
