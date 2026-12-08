@@ -230,7 +230,7 @@
                         @error('integrity') <p class="text-sm text-red-600">{{ $message }}</p> @enderror
                         <div class="flex flex-col-reverse justify-end gap-3 border-t border-gray-100 pt-5 sm:flex-row">
                             <a href="{{ route('dashboard.peserta.projects.index') }}" class="btn btn-outline text-sm">Batal / Kembali</a>
-                            <button type="submit" class="btn btn-primary text-sm">Kirim Ulang Revisi &rarr;</button>
+                            <button type="submit" class="btn btn-primary text-sm">Kirim Ulang Revisi</button>
                         </div>
                     </form>
                 </section>

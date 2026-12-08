@@ -23,10 +23,6 @@
                     <h1 class="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">Antrian Review Masuk</h1>
                     <p class="mt-1 max-w-2xl text-sm text-slate-500">Tinjau pengajuan dan kirim feedback akademik untuk proyek capstone.</p>
                 </div>
-                <div class="inline-flex items-center gap-2 self-start rounded-full border border-indigo-100 bg-indigo-50 px-3 py-2 text-xs font-medium text-slate-600 sm:self-center">
-                    <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
-                    {{ $activePeriod ?: 'Tidak ada periode aktif' }}
-                </div>
             </header>
 
             <section class="mb-5 grid grid-cols-1 gap-3 sm:grid-cols-3" aria-label="Ringkasan review">
@@ -116,7 +112,7 @@
                                     <td><span class="mentor-status-badge {{ $statusClass }}">{{ $project->status }}</span></td>
                                     <td class="text-right">
                                         <a href="{{ route('dashboard.mentor.project.review', $project->project_id) }}" class="mentor-review-button">
-                                            Review Project <span aria-hidden="true">▣</span>
+                                            Review Project
                                         </a>
                                     </td>
                                 </tr>

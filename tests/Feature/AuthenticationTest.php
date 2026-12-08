@@ -122,7 +122,11 @@ test('the login page displays role selection buttons', function () {
         ->assertSee('Masuk Sebagai')
         ->assertSee('Peserta')
         ->assertSee('Mentor')
-        ->assertSee('Pengurus');
+        ->assertSee('Pengurus')
+        ->assertSee('Masuk Sekarang')
+        ->assertDontSee('Masuk Sekarang &rarr;', false)
+        ->assertDontSee('Lupa kata sandi?')
+        ->assertDontSee('Enkripsi TLS 256-bit');
 });
 
 test('the public landing page keeps public content and shows the authenticated role navigation', function () {

@@ -13,7 +13,7 @@
     </p>
 
     <div class="flex items-center justify-center gap-4">
-        <a href="{{ route('showcase') }}" class="btn btn-primary">Jelajahi Showcase &rarr;</a>
+        <a href="{{ route('showcase') }}" class="btn btn-primary">Jelajahi Showcase</a>
         <a href="{{ route('mentoring') }}" class="btn btn-outline">Mentoring</a>
     </div>
 </header>

@@ -70,10 +70,6 @@
                         <h1 class="text-2xl font-extrabold text-gray-900 md:text-3xl">{{ $isEditing ? 'Lanjutkan Draft Project' : 'Form Pengajuan Capstone Project' }}</h1>
                         <p class="mt-2 max-w-3xl text-sm leading-relaxed text-gray-500">Isi formulir dengan data project yang akurat. Pengajuan akan melalui tahapan kurasi mentor sebelum dipertimbangkan untuk showcase publik.</p>
                     </div>
-                    <span class="inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-red-100 bg-red-50 px-3 py-1.5 text-xs font-bold text-ksm">
-                        <span class="h-2 w-2 rounded-full bg-ksm"></span>
-                        ID dibuat otomatis saat pertama kali disimpan
-                    </span>
                 </div>
 
                 <div class="submission-progress mb-8" aria-label="Tahapan pengajuan project" data-has-thumbnail="{{ $hasThumbnail ? 'true' : 'false' }}">
@@ -264,7 +260,7 @@
                     <div class="flex flex-col-reverse justify-between gap-3 border-t border-gray-100 pt-6 sm:flex-row">
                         <button type="submit" name="submission_action" value="Draft" formnovalidate class="btn btn-outline w-full text-sm sm:w-auto">Simpan sebagai Draft</button>
                         <button type="submit" name="submission_action" value="Submitted" class="btn btn-primary w-full text-sm sm:w-auto" @disabled($mentoringFields->isEmpty() || $mentoringPeriods->isEmpty() || $participants->isEmpty())>
-                            Kirim Submission Capstone &rarr;
+                            Kirim Submission Capstone
                         </button>
                     </div>
                 </form>
@@ -375,7 +371,28 @@
             });
 
             thumbnail?.addEventListener('change', () => {
-                document.getElementById('thumbnail-name').textContent = thumbnail.files[0]?.name ?? '';
+                const thumbnailName = document.getElementById('thumbnail-name');
+                const file = thumbnail.files[0];
+                thumbnail.setCustomValidity('');
+
+                if (file) {
+                    const allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
+                    if (!allowedTypes.includes(file.type)) {
+                        thumbnail.setCustomValidity('Jenis file tidak didukung. Gunakan gambar JPG, PNG, atau WEBP.');
+                        thumbnailName.textContent = 'Jenis file tidak didukung. Gunakan gambar JPG, PNG, atau WEBP.';
+                        thumbnail.value = '';
+                    } else if (file.size > 5 * 1024 * 1024) {
+                        thumbnail.setCustomValidity('Ukuran thumbnail maksimal 5 MB.');
+                        thumbnailName.textContent = 'Ukuran file terlalu besar. Maksimal 5 MB.';
+                        thumbnail.value = '';
+                    } else {
+                        thumbnailName.textContent = file.name;
+                    }
+                } else {
+                    thumbnailName.textContent = hasExistingThumbnail
+                        ? 'Pilih berkas baru hanya jika ingin mengganti thumbnail.'
+                        : '';
+                }
                 updateProgress();
             });
 
@@ -441,9 +458,28 @@
             dropZone?.addEventListener('drop', (event) => {
                 event.preventDefault();
                 dropZone.classList.remove('is-dragging');
-                if (event.dataTransfer.files.length) {
-                    thumbnail.files = event.dataTransfer.files;
+                const files = event.dataTransfer?.files;
+                if (!files?.length) {
+                    return;
+                }
+
+                if (files.length !== 1) {
+                    document.getElementById('thumbnail-name').textContent = 'Hanya satu thumbnail yang dapat dipilih.';
+                    return;
+                }
+
+                if (typeof DataTransfer === 'undefined') {
+                    document.getElementById('thumbnail-name').textContent = 'Browser tidak mendukung drag-and-drop. Gunakan tombol pilih berkas.';
+                    return;
+                }
+
+                try {
+                    const transfer = new DataTransfer();
+                    transfer.items.add(files[0]);
+                    thumbnail.files = transfer.files;
                     thumbnail.dispatchEvent(new Event('change', { bubbles: true }));
+                } catch (error) {
+                    document.getElementById('thumbnail-name').textContent = 'File tidak dapat dipasang ke formulir. Silakan pilih berkas melalui tombol pilih berkas.';
                 }
             });
         });

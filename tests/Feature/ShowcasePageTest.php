@@ -182,7 +182,7 @@ test('the showcase page lists only published projects and filters by search and 
     $this->actingAs(\App\Models\User::where('user_id', 'USR-ADMIN')->firstOrFail())
         ->get(route('showcase'))
         ->assertSee('Dashboard Pengurus')
-        ->assertSee('Publikasi KSM Multimedia')
+        ->assertDontSee('Publikasi KSM Multimedia')
         ->assertSee('Buka Dashboard Pengurus')
         ->assertSee('Sari Pengurus')
         ->assertSee('(Pengurus KSM)')

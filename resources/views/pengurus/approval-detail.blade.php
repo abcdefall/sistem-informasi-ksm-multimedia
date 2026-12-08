@@ -52,7 +52,6 @@
                 <div class="space-y-4">
                     <section class="mentor-review-card">
                         <div class="mentor-review-section-title">
-                            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 5h16v14H4zM8 9h8M8 13h5"/></svg>
                             Ringkasan Karya &amp; Profil Pengusul
                             <span class="ml-auto rounded bg-indigo-100 px-2 py-1 text-[0.6rem] font-semibold text-indigo-700">{{ $project->mentoringField?->field_name ?? 'Bidang belum ditentukan' }}</span>
                         </div>
@@ -150,7 +149,6 @@
                             <p class="mt-1 text-xs text-slate-500">Pilih satu keputusan setelah meninjau nilai akhir dan rekomendasi Mentor.</p>
                         @endif
                     </div>
-                    <span class="rounded border border-slate-200 bg-slate-50 px-2 py-1 text-[0.6rem] text-slate-500">Tercatat pada log audit KSM</span>
                 </div>
 
                 @if ($project->status === 'Published')

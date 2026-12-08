@@ -52,7 +52,7 @@
 
             <section class="mentor-review-card mb-4">
                 <h2 class="mentor-review-section-title">
-                    <span aria-hidden="true">▣</span> Ringkasan Project
+                    Ringkasan Project
                 </h2>
                 <div class="mentor-project-meta">
                     <div>
@@ -84,7 +84,7 @@
                             <a href="{{ $projectUrl }}" target="_blank" rel="noopener noreferrer" class="mentor-review-link">Buka Demo / Repository</a>
                         @endif
                         @foreach ($files as $file)
-                            <a href="{{ route('media.show', ['path' => $file->file_path]) }}" target="_blank" rel="noopener noreferrer" class="mentor-review-link">{{ $file->file_name_snapshot }} <span aria-hidden="true">↗</span></a>
+                            <a href="{{ route('media.show', ['path' => $file->file_path]) }}" target="_blank" rel="noopener noreferrer" class="mentor-review-link">{{ $file->file_name_snapshot }}</a>
                         @endforeach
                     </div>
                 @endif

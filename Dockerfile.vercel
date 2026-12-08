@@ -19,6 +19,7 @@ RUN apt-get update \
         libzip-dev \
         unzip \
     && docker-php-ext-install -j"$(nproc)" bcmath curl dom mbstring pdo_mysql simplexml xml xmlreader xmlwriter zip \
+    && printf 'upload_max_filesize=8M\npost_max_size=12M\n' > /usr/local/etc/php/conf.d/uploads.ini \
     && a2enmod headers rewrite \
     && rm -rf /var/lib/apt/lists/*
 

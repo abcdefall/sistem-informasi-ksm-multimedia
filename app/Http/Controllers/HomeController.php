@@ -1895,7 +1895,26 @@ class HomeController extends Controller
                 'url',
                 'max:255',
             ],
+        ], [
+            'thumbnail.required' => 'Thumbnail wajib diunggah saat mengirim project.',
+            'thumbnail.uploaded' => $this->thumbnailUploadErrorMessage($request->file('thumbnail')),
+            'thumbnail.image' => 'File thumbnail bukan gambar yang valid. Pilih JPG, PNG, atau WEBP.',
+            'thumbnail.mimes' => 'Jenis file tidak didukung. Pilih gambar JPG, PNG, atau WEBP.',
+            'thumbnail.max' => 'Ukuran thumbnail terlalu besar. Maksimal 5 MB.',
         ]);
+    }
+
+    private function thumbnailUploadErrorMessage(?UploadedFile $file): string
+    {
+        return match ($file?->getError()) {
+            UPLOAD_ERR_INI_SIZE => 'File thumbnail melebihi batas PHP saat ini ('.ini_get('upload_max_filesize').'). Batas aplikasi 5 MB. Ubah upload_max_filesize di php.ini server lokal menjadi minimal 5M, lalu restart server.',
+            UPLOAD_ERR_FORM_SIZE => 'Ukuran file thumbnail melebihi batas formulir.',
+            UPLOAD_ERR_PARTIAL => 'File thumbnail hanya terunggah sebagian. Coba upload ulang.',
+            UPLOAD_ERR_NO_TMP_DIR => 'Server tidak memiliki direktori sementara untuk menerima file. Hubungi administrator.',
+            UPLOAD_ERR_CANT_WRITE => 'Server gagal menulis file thumbnail. Coba lagi atau hubungi administrator.',
+            UPLOAD_ERR_EXTENSION => 'Upload thumbnail dihentikan oleh konfigurasi ekstensi PHP. Hubungi administrator.',
+            default => 'Upload thumbnail gagal. Periksa koneksi, gunakan JPG/PNG/WEBP, dan pastikan ukuran maksimal 5 MB.',
+        };
     }
 
     private function authorizeParticipant(): void

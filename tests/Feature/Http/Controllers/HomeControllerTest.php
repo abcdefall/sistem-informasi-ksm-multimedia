@@ -79,11 +79,11 @@ function draftWorkflowData(string $title = 'Draft baru'): array
     ];
 }
 
-function homeControllerTestPngUpload(string $fileName = 'cover.png'): UploadedFile
+function homeControllerTestPngUpload(string $fileName = 'cover.png', int $paddingBytes = 0): UploadedFile
 {
     $contents = base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADUlEQVR4nGP4z8AAAAMBAQDJ/pLvAAAAAElFTkSuQmCC');
 
-    return UploadedFile::fake()->createWithContent($fileName, $contents);
+    return UploadedFile::fake()->createWithContent($fileName, $contents.str_repeat('x', $paddingBytes));
 }
 
 function homeControllerTestFailingMediaDisk(Throwable|string $failure): void
@@ -490,6 +490,55 @@ it('returns a thumbnail validation error when storing a new project file fails',
 
     $this->assertDatabaseCount('projects', 0);
     $this->assertDatabaseCount('project_files', 0);
+});
+
+it('explains when a thumbnail exceeds the application size limit', function () {
+    draftWorkflowReferences();
+    $participant = draftWorkflowUser('USER-PESERTA-21', 'Peserta Thumbnail Besar');
+
+    $this->actingAs($participant)
+        ->post(route('dashboard.peserta.project.store'), [
+            ...draftWorkflowData(),
+            'thumbnail' => homeControllerTestPngUpload('cover.png', 5 * 1024 * 1024),
+        ])
+        ->assertSessionHasErrors([
+            'thumbnail' => 'Ukuran thumbnail terlalu besar. Maksimal 5 MB.',
+        ]);
+});
+
+it('explains when a thumbnail has an unsupported file type', function () {
+    draftWorkflowReferences();
+    $participant = draftWorkflowUser('USER-PESERTA-22', 'Peserta Thumbnail Format');
+
+    $this->actingAs($participant)
+        ->post(route('dashboard.peserta.project.store'), [
+            ...draftWorkflowData(),
+            'thumbnail' => UploadedFile::fake()->create('cover.pdf', 20, 'application/pdf'),
+        ])
+        ->assertSessionHasErrors([
+            'thumbnail' => 'Jenis file tidak didukung. Pilih gambar JPG, PNG, atau WEBP.',
+        ]);
+});
+
+it('explains when PHP rejects a thumbnail because it exceeds upload_max_filesize', function () {
+    draftWorkflowReferences();
+    $participant = draftWorkflowUser('USER-PESERTA-23', 'Peserta Batas PHP');
+    $temporaryPath = tempnam(sys_get_temp_dir(), 'thumbnail-upload-');
+    file_put_contents($temporaryPath, 'oversized upload');
+    $thumbnail = new UploadedFile($temporaryPath, 'cover.png', 'image/png', UPLOAD_ERR_INI_SIZE, true);
+
+    try {
+        $this->actingAs($participant)
+            ->post(route('dashboard.peserta.project.store'), [
+                ...draftWorkflowData(),
+                'thumbnail' => $thumbnail,
+            ])
+            ->assertSessionHasErrors([
+                'thumbnail' => 'File thumbnail melebihi batas PHP saat ini ('.ini_get('upload_max_filesize').'). Batas aplikasi 5 MB. Ubah upload_max_filesize di php.ini server lokal menjadi minimal 5M, lalu restart server.',
+            ]);
+    } finally {
+        unlink($temporaryPath);
+    }
 });
 
 it('returns a thumbnail validation error when replacing a draft thumbnail fails', function () {
