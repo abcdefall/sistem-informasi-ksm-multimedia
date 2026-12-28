@@ -1,12 +1,16 @@
 
 :root {
     --color-ksm: #8A1538;
-    --color-bg-sidebar: #ffffff;
+    --color-bg-page: #fdfcf9;
+    --color-bg-sidebar: #3b171a;
+    --color-sidebar-text: #f8eef0;
+    --color-sidebar-hover: #4e282b;
+    --color-sidebar-border: #573235;
     --color-border: #e5e7eb;
 }
 
 body {
-    background-color: #f8fafc; /* Warna background dashboard sedikit abu */
+    background-color: var(--color-bg-page);
 }
 
 /* Sidebar Styling */
@@ -26,8 +30,8 @@ body {
 .participant-sidebar {
     width: 100%;
     flex-shrink: 0;
-    border-bottom: 1px solid var(--color-border);
-    background-color: #ffffff;
+    border-bottom: 1px solid var(--color-sidebar-border);
+    background-color: var(--color-bg-sidebar);
 }
 
 .participant-sidebar-shell {
@@ -35,7 +39,7 @@ body {
     border: 0 !important;
     border-radius: 0 !important;
     background: transparent !important;
-    padding: 1.5rem 1.5rem 1.5rem 2rem !important;
+    padding: 1.5rem 1.5rem 1.5rem 1.5rem !important;
     box-shadow: none !important;
 }
 
@@ -467,11 +471,11 @@ body {
 }
 
 .pengurus-layout {
-    background-color: #f8f9ff;
+    background-color: var(--color-bg-page);
 }
 
 .pengurus-sidebar {
-    background-color: #f8f9ff;
+    background-color: var(--color-bg-sidebar);
 }
 
 .pengurus-sidebar-shell {
@@ -488,7 +492,7 @@ body {
 }
 
 .pengurus-content {
-    background-color: #f8f9ff;
+    background-color: var(--color-bg-page);
 }
 
 .pengurus-secondary-action,
@@ -632,7 +636,7 @@ body {
 
 @media (min-width: 768px) {
     .pengurus-sidebar {
-        width: 18rem;
+        width: 17rem;
     }
 
     .pengurus-sidebar-shell {
@@ -658,7 +662,7 @@ body {
     align-items: center;
     gap: 0.75rem;
     padding: 0.75rem 1.25rem;
-    color: #4b5563;
+    color: var(--color-sidebar-text);
     font-size: 0.875rem;
     font-weight: 500;
     border-radius: 0.5rem;
@@ -666,12 +670,12 @@ body {
 }
 
 .sidebar-link:hover {
-    background-color: #f1f5f9;
-    color: var(--color-ksm);
+    background-color: var(--color-sidebar-hover);
+    color: #ffffff;
 }
 
 .sidebar-link.active {
-    background-color: #fdf2f2;
+    background-color: var(--color-bg-page);
     color: var(--color-ksm);
     font-weight: 600;
     border-left: 4px solid var(--color-ksm);
@@ -683,7 +687,7 @@ body {
 
 .sidebar-link[aria-disabled="true"]:hover {
     background-color: transparent;
-    color: #4b5563;
+    color: var(--color-sidebar-text);
 }
 
 @media (min-width: 768px) {
@@ -693,15 +697,15 @@ body {
     }
 
     .participant-sidebar {
-        width: 18rem;
-        border-right: 1px solid var(--color-border);
+        width: 17rem;
+        border-right: 1px solid var(--color-sidebar-border);
         border-bottom: 0;
     }
 
     .participant-sidebar-shell {
         position: sticky;
         top: 5rem;
-        padding: 2rem 1rem 2rem 2rem !important;
+        padding: 2rem 1rem 2rem 1.5rem !important;
     }
 
     .participant-sidebar-shell > div.mt-8 {
