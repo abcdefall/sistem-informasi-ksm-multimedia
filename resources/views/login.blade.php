@@ -11,7 +11,7 @@
     <!-- Vite CSS Call (Landing & Auth) -->
     @vite(['resources/css/landing.css', 'resources/css/auth.css'])
 </head>
-<body class="font-sans antialiased text-gray-800 bg-slate-50 min-h-screen flex flex-col justify-between">
+<body class="font-sans antialiased text-gray-800 min-h-screen flex flex-col justify-between" style="background-color: var(--color-body-bg);">
 
     <!-- Navbar Minimalis Konsisten -->
     <nav class="sticky top-0 z-50 border-b border-gray-200 py-4" style="background-color: var(--color-navbar-bg);">
@@ -141,13 +141,13 @@
     </main>
 
     <!-- Footer -->
-    <footer class="border-t border-gray-700 py-8 bg-gray-900">
+    <footer class="border-t border-gray-700 py-5 bg-gray-900">
         <div class="mx-auto px-8 lg:px-12 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-gray-400">
             <div class="flex items-center gap-2 font-bold text-white">
                 KSM Multimedia
             </div>
             <div class="flex gap-6 font-medium">
-                <a href="#" class="text-gray-400 hover:text-white transition">Beranda</a>
+                <a href="{{ route('landing') }}" class="text-gray-400 hover:text-white transition">Beranda</a>
                 <a href="{{ route('showcase') }}" class="text-gray-400 hover:text-white transition">Showcase</a>
                 <a href="{{ route('mentoring') }}" class="text-gray-400 hover:text-white transition">Mentoring</a>
             </div>
