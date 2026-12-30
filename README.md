@@ -62,6 +62,16 @@ Jalankan perintah:
 php artisan key:generate
 ```
 
+### Siapkan Database
+
+Buat database, isi konfigurasinya di `.env`, lalu jalankan:
+
+```bash
+php artisan migrate --seed
+npm install
+npm run build
+```
+
 ### 5. Jalankan Aplikasi
 
 Jalankan server development Laravel:
@@ -85,3 +95,9 @@ Untuk menghentikan server, tekan `Ctrl + C` pada terminal.
 - File `.env` berisi konfigurasi lokal dan tidak boleh diunggah ke repository.
 - Folder `vendor` dan `node_modules` tidak perlu diunggah ke repository.
 - Pengembangan fitur dilakukan secara bertahap sesuai pembagian tugas tim.
+
+## Anggota Tim
+
+- Najwa Khairina Fadhilah (2310512058)
+- Naflah Thifal Afaf (2310512063)
+- Nadia Fadhilatun Nisa (2310512064)
