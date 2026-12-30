@@ -121,58 +121,6 @@ php artisan test
 | `tests/` | Pengujian otomatis |
 
 
-### 3. Buat File Environment
-
-Salin file `.env.example` menjadi `.env`.
-
-**Windows PowerShell:**
-
-```powershell
-Copy-Item .env.example .env
-```
-
-### 4. Generate Application Key
-
-Jalankan perintah:
-
-```bash
-php artisan key:generate
-```
-
-### Siapkan Database
-
-Buat database, isi konfigurasinya di `.env`, lalu jalankan:
-
-```bash
-php artisan migrate --seed
-npm install
-npm run build
-```
-
-### 5. Jalankan Aplikasi
-
-Jalankan server development Laravel:
-
-```bash
-php artisan serve
-```
-
-Buka alamat berikut di browser:
-
-```text
-http://127.0.0.1:8000
-```
-
-Untuk menghentikan server, tekan `Ctrl + C` pada terminal.
-
-
-## Catatan Pengembangan
-
-- Gunakan repository GitHub sebagai tempat penyimpanan kode bersama.
-- File `.env` berisi konfigurasi lokal dan tidak boleh diunggah ke repository.
-- Folder `vendor` dan `node_modules` tidak perlu diunggah ke repository.
-- Pengembangan fitur dilakukan secara bertahap sesuai pembagian tugas tim.
-
 ## Tim Pengembang (Kelompok 9)
 
 | Nama | NIM | Peran |
